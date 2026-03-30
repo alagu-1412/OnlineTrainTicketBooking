@@ -1,0 +1,292 @@
+/* ===============================
+   GOOGLE FONT
+================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===============================
+   FORCE FULL BACKGROUND FIX
+================================= */
+html{
+    height:100%;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* 🔥 Animated Gradient Background */
+    background: linear-gradient(
+        -45deg,
+        #ff512f,
+        #dd2476,
+        #24c6dc,
+        #514a9d,
+        #00ffcc
+    ) !important;
+
+    background-size:400% 400% !important;
+    animation:bgAnimation 12s ease infinite !important;
+}
+
+/* Background Animation */
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===============================
+   GLASS CARD CONTAINER
+================================= */
+.container{
+    width:420px;
+    padding:35px;
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+
+    animation:slideUp 0.8s ease;
+}
+
+/* Card animation */
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===============================
+   HEADINGS
+================================= */
+h1{
+    text-align:center;
+    font-size:26px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:18px;
+}
+
+h2{
+    color:#444;
+    margin-bottom:10px;
+}
+
+/* ===============================
+   INPUTS
+================================= */
+input,select{
+    width:100%;
+    padding:12px;
+    margin-bottom:14px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    color:#000;
+    background:#fff;
+    transition:0.3s;
+}
+
+/* placeholder fix */
+input::placeholder{
+    color:#777;
+}
+
+input:focus,select:focus{
+    border-color:#007bff;
+    box-shadow:0 0 8px rgba(0,123,255,0.4);
+    outline:none;
+    transform:scale(1.02);
+}
+
+/* ===============================
+   BUTTON
+================================= */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+button:active{
+    transform:scale(0.96);
+}
+
+/* ===============================
+   TEXT LINKS
+================================= */
+p span{
+    color:#007bff;
+    font-weight:600;
+    cursor:pointer;
+}
+
+p span:hover{
+    text-decoration:underline;
+}
+
+/* ===============================
+   SUCCESS / CONFIRM
+================================= */
+#paymentConfirmation{
+    text-align:center;
+    color:green;
+    font-weight:600;
+    margin-top:15px;
+    animation:fadeIn 0.7s ease;
+}
+
+.confirmation{
+    margin-top:20px;
+    padding:15px;
+    background:#f4fff4;
+    border-left:5px solid #28a745;
+    border-radius:8px;
+}
+
+.hidden{
+    display:none;
+}
+
+/* Fade */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ===============================
+   MOBILE
+================================= */
+@media(max-width:480px){
+    .container{
+        width:90%;
+        padding:25px;
+    }
+}
+
+/* ===================================
+   ✅ SEAT SELECTION ADVANCED STYLE
+   (ADD ONLY - DO NOT REMOVE OLD CSS)
+===================================*/
+
+.seat-container{
+    margin-top:20px;
+    text-align:center;
+    animation:fadeSeat 0.8s ease;
+}
+
+@keyframes fadeSeat{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.seat-row{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin:10px 0;
+}
+
+/* NORMAL SEAT */
+.seat{
+    width:45px;
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+
+    background:linear-gradient(145deg,#28a745,#1e7e34);
+    color:#fff;
+
+    cursor:pointer;
+
+    transition:all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.seat:hover{
+    transform:scale(1.15) rotate(2deg);
+    box-shadow:0 0 12px rgba(0,255,200,0.7);
+}
+
+/* SELECTED SEAT */
+.seat.selected{
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+    transform:scale(1.2);
+    box-shadow:0 0 18px #00eaff;
+    animation:seatPop 0.3s ease;
+}
+
+@keyframes seatPop{
+    0%{transform:scale(0.8);}
+    100%{transform:scale(1.2);}
+}
+
+/* BOOKED SEAT */
+.seat.booked{
+    background:#ff4d4d;
+    cursor:not-allowed;
+    opacity:0.7;
+}
+
+/* SELECTED TEXT STYLE */
+#selectedSeatText{
+    margin-top:12px;
+    font-weight:600;
+    color:#007bff;
+    animation:fadeIn 0.5s ease;
+}
+
+/* SMALL GLOW ANIMATION LOOP */
+@keyframes glowSeat{
+    0%{box-shadow:0 0 5px #00eaff;}
+    50%{box-shadow:0 0 15px #00eaff;}
+    100%{box-shadow:0 0 5px #00eaff;}
+}
+
+.seat.selected{
+    animation:glowSeat 1.5s infinite;
+}

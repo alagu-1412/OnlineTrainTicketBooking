@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRCTC Splash Screen</title>
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #0073e6; /* Background color for splash */
+    }
+
+    #logo {
+        width: 250px;
+        height: 250px;
+        /* Optional: add animation */
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        0% {opacity: 0;}
+        100% {opacity: 1;}
+    }
+
+    p {
+        text-align: center;
+        color: white;
+        font-size: 24px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+    <div>
+        <img id="logo" src="https://static.vecteezy.com/system/resources/previews/075/195/405/non_2x/irctc-logo-rounded-square-glossy-icon-with-transparent-background-free-png.png" alt="Logo"> <!-- Replace logo.png with your logo file -->
+        <p>Welcome to IRCTC Booking</p>
+    </div>
+
+    <script>
+        // Redirect to index.html after 5 seconds
+        setTimeout(function(){
+            window.location.href = "index.html";
+        }, 3000); // 5000ms = 5 seconds
+    </script>
+</body>
+</html>

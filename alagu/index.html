@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRCTC Train Booking</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+}
+
+.container{
+    width:420px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+input,select,button{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ===== NEW SEAT STYLE BASIC ===== */
+.seat-container{
+    margin:15px 0;
+    text-align:center;
+}
+
+.seat-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:6px 0;
+}
+
+.seat{
+    width:40px;
+    height:40px;
+    background:#28a745;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.seat:hover{
+    transform:scale(1.1);
+}
+
+.seat.selected{
+    background:#007bff;
+}
+
+.seat.booked{
+    background:red;
+    cursor:not-allowed;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>IRCTC Train Booking</h1>
+
+<!-- LOGIN -->
+<div id="loginSection">
+<h2>Login</h2>
+
+<input type="text" id="loginUser" placeholder="Username">
+<input type="password" id="loginPass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>New user?
+<span onclick="showSignup()" style="color:blue;cursor:pointer;">Sign up</span>
+</p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupSection" class="hidden">
+<h2>Sign Up</h2>
+
+<input type="text" id="signupUser" placeholder="Create Username">
+<input type="password" id="signupPass" placeholder="Create Password">
+
+<button onclick="signup()">Sign Up</button>
+
+<p>
+Already have account?
+<span onclick="showLogin()" style="color:blue;cursor:pointer;">Login</span>
+</p>
+</div>
+
+<!-- BOOKING -->
+<div id="bookingSection" class="hidden">
+
+<h2>Book Ticket</h2>
+
+<label>Source</label>
+<select id="source">
+<option value="">Select</option>
+<option>Chennai</option>
+<option>Madurai</option>
+<option>Coimbatore</option>
+<option>Tirunelveli</option>
+<option>Salem</option>
+</select>
+
+<label>Destination</label>
+<select id="destination">
+<option value="">Select</option>
+<option>Chennai</option>
+<option>Madurai</option>
+<option>Coimbatore</option>
+<option>Tirunelveli</option>
+<option>Salem</option>
+</select>
+
+<label>Train</label>
+<select id="train">
+<option>Pothigai SF Express</option>
+<option>Shatabdi Express</option>
+<option>Chennai SF Express</option>
+<option>Mettupalayam SPL</option>
+</select>
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Age</label>
+<input type="number" id="age">
+
+<label>Class</label>
+<select id="class">
+<option>Sleeper</option>
+<option>AC 3 Tier</option>
+<option>AC 2 Tier</option>
+<option>First Class</option>
+</select>
+
+<!-- ✅ NEW SEAT SELECTION -->
+<h3>Select Seat</h3>
+
+<div class="seat-container">
+
+<div class="seat-row">
+<div class="seat">A1</div>
+<div class="seat">A2</div>
+<div class="seat booked">A3</div>
+<div class="seat">A4</div>
+</div>
+
+<div class="seat-row">
+<div class="seat">B1</div>
+<div class="seat">B2</div>
+<div class="seat">B3</div>
+<div class="seat booked">B4</div>
+</div>
+
+<div class="seat-row">
+<div class="seat">C1</div>
+<div class="seat">C2</div>
+<div class="seat">C3</div>
+<div class="seat">C4</div>
+</div>
+
+</div>
+
+<p id="selectedSeatText">Selected Seat: None</p>
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+</div>
+
+<!-- CONFIRMATION -->
+<div id="confirmationSection" class="hidden">
+<h2>Ticket Details</h2>
+<div id="confirmation"></div>
+<button onclick="showPayment()">Proceed to Payment</button>
+</div>
+
+<!-- PAYMENT -->
+<div id="paymentSection" class="hidden">
+
+<h2>Payment</h2>
+
+<div id="qrSection" style="text-align:center;">
+<p>Scan QR Before Payment</p>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQeEEEy5lO4yXWBGdapYEPZHKwsShDbQfrYQ&s" width="200">
+</div>
+
+<form id="paymentForm">
+<input type="text" id="cardName" placeholder="Name on Card" required>
+<input type="text" id="cardNumber" placeholder="Card Number" required>
+<button type="submit">Pay Now</button>
+</form>
+
+<div id="paymentConfirmation" class="hidden"></div>
+
+</div>
+
+</div>
+
+<!-- PDF LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
